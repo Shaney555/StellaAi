@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Stella — Sovereign Intelligence System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="stella-root">
+    <div class="stars"></div>
+    <div class="sun-glow"></div>
+    <div class="planet planet-glow"></div>
+
+    <div class="stella-center">
+      <div class="stella-panel" id="stellaPanel">
+        <div class="stella-panel-inner">
+
+          <div class="stella-wordmark">S T E L L A</div>
+          <div class="stella-subtitle">Sovereign Intelligence System</div>
+
+          <div class="stella-body">
+            <p>A new sovereign intelligence system is forming.</p>
+            <p>
+              Stella is currently in private development. She is assembling her Core,
+              Studios, and Sovereign OS layer.
+            </p>
+            <p>This portal will open soon.</p>
+
+            <div class="stella-status-blocks">
+              <div class="stella-status-line">
+                <span class="stella-status-label">Status</span>
+                <span class="stella-status-value">Building the Origin Core</span>
+              </div>
+              <div class="stella-status-line">
+                <span class="stella-status-label">Version</span>
+                <span class="stella-status-value">Stella V1 — Origin</span>
+              </div>
+              <div class="stella-status-line">
+                <span class="stella-status-label">Access</span>
+                <span class="stella-status-value">Restricted</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stella-footer">
+            <span>Stella is not launching.</span>
+            <span>She is awakening.</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Micro‑parallax for the glass panel
+    (function () {
+      const panel = document.getElementById("stellaPanel");
+      if (!panel) return;
+
+      const strength = 6; // px
+
+      function handleMove(e) {
+        const rect = panel.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+
+        const x = (e.clientX - cx) / rect.width;
+        const y = (e.clientY - cy) / rect.height;
+
+        const tx = -x * strength;
+        const ty = -y * strength;
+
+        panel.style.transform = translate3d(${tx}px, ${ty}px, 0);
+      }
+
+      function reset() {
+        panel.style.transform = "translate3d(0, 0, 0)";
+      }
+
+      window.addEventListener("mousemove", handleMove);
+      window.addEventListener("mouseleave", reset);
+    })();
+  </script>
+</body>
+</html>
